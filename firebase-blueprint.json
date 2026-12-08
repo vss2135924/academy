@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated client profile storing verified Google identity and optional contact defaults.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "User full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "description": "Verified Google account email."
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100,
+          "description": "Default organization or company name."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30,
+          "pattern": "^[0-9+\\-()\\s]*$",
+          "description": "Optional contact phone number."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of first sign-in."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest profile update."
+        }
+      },
+      "required": ["uid", "displayName", "email", "organization", "phone", "createdAt", "updatedAt"]
+    },
+    "ClientQuery": {
+      "title": "ClientQuery",
+      "description": "Structured client inquiry submitted after Google Authentication.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the authenticated Google user who submitted the query."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full name of the requester."
+        },
+        "authorEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "description": "Verified email address from Google Auth."
+        },
+        "organization": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Company or team name."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Architecture Review",
+            "Product Build",
+            "Security & Compliance",
+            "Partnership",
+            "General Support"
+          ],
+          "description": "Topic category for routing the query."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["Standard", "Urgent", "Strategic"],
+          "description": "Requested response priority."
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Concise summary of the inquiry."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 2000,
+          "description": "Detailed project or support inquiry brief."
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30,
+          "pattern": "^[0-9+\\-()\\s]*$",
+          "description": "Optional phone number for follow-up."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Submitted", "In Review", "Resolved"],
+          "description": "Lifecycle status of the query."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest modification."
+        }
+      },
+      "required": [
+        "userId",
+        "authorName",
+        "authorEmail",
+        "organization",
+        "category",
+        "priority",
+        "subject",
+        "message",
+        "phone",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents keyed by Firebase Auth UID."
+    },
+    "/queries/{queryId}": {
+      "schema": { "$ref": "#/entities/ClientQuery" },
+      "description": "Client inquiry submissions linked to verified Google accounts."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Alder Advisory",
+  "description": "Technical architecture consultancy and verified Google client query portal powered by Firebase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
